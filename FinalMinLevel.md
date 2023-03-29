@@ -159,7 +159,7 @@ It is conceptually similar to:
 
 ```xml
 <logger name="RequestLogger" minLevel="Debug" writeTo="requestTarget" />
-<logger name="RequestLogger" maxLevel="Warn` final="true" />
+<logger name="RequestLogger" maxLevel="Warn" final="true" />
 <logger name="*" minLevel="Info" writeTo="catchAllTarget" />
 ```
 
