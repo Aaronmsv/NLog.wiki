@@ -134,7 +134,7 @@ It is a good configuration for new ASP.NET projects.
   </targets>
 
   <rules>
-  	<logger name="System.*" finalMinLevel="Warn" />
+    <logger name="System.*" finalMinLevel="Warn" />
     <logger name="Microsoft.*" finalMinLevel="Warn" />
     <logger name="Microsoft.Hosting.Lifetime*" finalMinLevel="Info" />
     <logger name="*" minLevel="Info" maxLevel="Warn" writeTo="stdout" />
