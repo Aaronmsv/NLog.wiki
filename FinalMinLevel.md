@@ -10,7 +10,7 @@ overriding this behavior for a single logger of that subcomponent
 (like `Microsoft.Hosting.Lifetime`). This is similar to how the
 default logging framework and configuration works in .NET.
 
-`finalMinLevel` is intended in for configurations that have a
+`finalMinLevel` is intended for configurations that have a
 catch-all logger at the bottom.
 
 Here's a small example to start with: if logs coming from
