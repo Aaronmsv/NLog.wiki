@@ -1,11 +1,22 @@
-`FinalMinLevel` is an option that can be used on NLog logging rules to
+# FinalMinLevel
+
+`finalMinLevel` is an option that can be used on NLog logging rules to
 filter logs by level. It is conceptually similar to the combination of
 the `maxLevel` and `final` option.
 
-For example, if logs coming from `Microsoft.*` should only be logged
-if the log level is `Warn` or higher, and all other logs should be
-logged if the level is `Info` or higher, then the following
-configuration could be used:
+The main reason for the `finalMinLevel` option is to easily silence
+all noisy loggers from one subcomponent (like `Microsoft.*`), while
+overriding this behavior for a single logger of that subcomponent
+(like `Microsoft.Hosting.Lifetime`). This is similar to how the
+default logging framework and configuration works in .NET.
+
+`finalMinLevel` is intended in for configurations that have a
+catch-all logger at the bottom.
+
+Here's a small example to start with: if logs coming from
+`Microsoft.*` should only be logged if the log level is `Warn` or
+higher, and all other logs should be logged if the level is `Info` or
+higher, then the following configuration could be used:
 
 ```xml
 <rules>
@@ -14,7 +25,7 @@ configuration could be used:
 </rules>
 ```
 
-The same can be achieved with `FinalMinLevel`:
+The same can be achieved with `finalMinLevel`:
 
 ```xml
 <rules>
@@ -24,23 +35,25 @@ The same can be achieved with `FinalMinLevel`:
 ```
 
 In both examples, the first rule is a "black hole" that swallows the
-applicable logs.
+applicable logs. Also keep in mind that the order of loggers is always
+very important.
 
-The advantage of `FinalMinLevel` is that it is easier to read,
+The advantage of `finalMinLevel` is that it is easier to read,
 comprehend and reduces the configuration required, especially with
 more complex configurations. Additionally, it allows overriding
-previous `FinalMinLevel` filters, which is not possible otherwise.
+previous `finalMinLevel` filters, such a pattern is not possible
+otherwise.
 
 ## Compatibility
 
-`FinalMinLevel` is available starting from NLog 5.0.
+`finalMinLevel` is available starting from NLog 5.0.
 
 ## Levels
 
 The following table describes which log levels are enabled depending
-on the `FinalMinLevel` value:
+on the `finalMinLevel` value:
 
-| FinalMinLevel | Enabled log levels                        |
+| finalMinLevel | Enabled log levels                        |
 |---------------|-------------------------------------------|
 | Trace         | Trace, Debug, Info, Warn, Error and Fatal |
 | Debug         | Debug, Info, Warn, Error and Fatal        |
@@ -51,7 +64,7 @@ on the `FinalMinLevel` value:
 
 ## Overrides
 
-As mentioned before, `FinalMinLevel` can override previous rules. For
+As mentioned before, `finalMinLevel` can override previous rules. For
 example, if we want `Warn` logs of higher from `Microsoft.*`, but
 `Info` logs or higher from `Microsoft.Hosting.Lifetime`, then this is
 a possible configuration:
@@ -68,8 +81,7 @@ Notice that the order is important here. It would not work if the
 first two rules were reversed. It also requires repeating the
 `writeTo` target.
 
-It can be simplified with `FinalMinLevel` and the order wouldn't
-matter between the first two:
+It can be simplified with `finalMinLevel`:
 
 ```xml
 <rules>
@@ -78,6 +90,11 @@ matter between the first two:
     <logger name="*" minLevel="Info" writeTo="console" />
 </rules>
 ```
+
+Keep in mind that the order is still important. If the `"Microsoft.*`
+and `Microsoft.Hosting.Lifetime*` were reversed, then `Microsoft.*`
+would override `Microsoft.Hosting.Lifetime*` and both would be set to
+`Warn`.
 
 ## Default .NET logging configuration
 
@@ -98,7 +115,7 @@ logging configuration in `appsettings.json`:
 
 This configuration is not used by NLog by default since NLog 5.0. If
 you want NLog to use this configuration, then explicitly specify
-`RemoveLoggerFactoryFilter = false` for NLogProviderOptions when
+`RemoveLoggerFactoryFilter = false` on `NLogProviderOptions` when
 calling `UseNLog()`. This is however a workaround, the preferred
 solution is to use NLog specific configuration.
 
@@ -143,9 +160,9 @@ It is a good configuration for new ASP.NET projects.
 </nlog>
 ```
 
-## FinalMinLevel in combination with MinLevel
+## FinalMinLevel in combination with minLevel
 
-It can be useful to combine `FinalMinLevel` with `MinLevel`. Suppose
+It can be useful to combine `finalMinLevel` with `MinLevel`. Suppose
 there's a sub-module `RequestLogger` that should have its own
 dedicated log-target, but at the same time all `Error` or higher logs
 should flow to the catch-all log-target. This can be achieved through:
