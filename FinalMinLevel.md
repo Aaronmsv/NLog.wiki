@@ -53,7 +53,7 @@ otherwise.
 The following table describes which log levels are enabled depending
 on the `finalMinLevel` value:
 
-| finalMinLevel | Enabled log levels                        |
+| FinalMinLevel | Enabled log levels                        |
 |---------------|-------------------------------------------|
 | Trace         | Trace, Debug, Info, Warn, Error and Fatal |
 | Debug         | Debug, Info, Warn, Error and Fatal        |
